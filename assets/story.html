@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>AI WRAPPED</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--accent:#d2fa62;--ink:#131415;--paper:#f6f5ee}
+body{margin:0;background:var(--ink);color:var(--paper);font:clamp(16px,1.35vw,22px)/1.44 Arial,sans-serif}
+button,a,select{font:inherit;color:inherit;cursor:pointer;background:transparent;border:1px solid #676869;border-radius:4rem;padding:.65rem 1rem;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;font-weight:bold;font-size:1rem}
+option{background:var(--ink)}
+button:hover,a:hover,select:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid white;outline-offset:4px}
+[hidden]{display:none!important}
+#frame{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(16px,3vw,52px) 5vw}
+header,footer,.row,nav{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{padding-bottom:1.2rem;border-bottom:1px solid #414344}
+.brand{font-size:clamp(17px,2vw,32px);font-weight:1000;letter-spacing:-.06em;display:flex;align-items:center;gap:.4em}
+.brand:before{content:"";width:1.6em;height:.85em;background:repeating-linear-gradient(90deg,var(--accent) 0 10%,transparent 10% 18%);transform:skew(-18deg);margin-right:.15em}
+.small,#label,#period,#count,#place{font:700 .78rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+#period{color:#c6c7c3}
+main{display:grid;grid-template-columns:55% 43%;gap:2%;align-items:center;padding:clamp(2rem,4vh,5rem) 0}
+article{min-width:0;overflow-wrap:anywhere}
+#label{color:var(--accent);margin-bottom:1.4rem}
+h1,h2,p{margin:0}
+h1{font-size:clamp(46px,6.65vw,128px);font-weight:900;line-height:.96;letter-spacing:-.065em;text-wrap:balance}
+h1:focus{outline:none}
+p{margin-top:1.3rem;max-width:48ch;color:#ddded9;text-wrap:pretty}
+#by{font-weight:bold;font-size:1.2em;letter-spacing:-.03em}
+#action:not(:empty){margin-top:1.4rem;display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+#action p{margin:0;flex-basis:100%}
+#action .result{border-left:3px solid var(--accent);padding-left:.8em}
+.primary,[aria-pressed=true],button[aria-current=true]{background:var(--accent);color:#141414;border-color:transparent}
+.primary{padding-inline:1.5rem}
+.primary:hover{background:white}
+#art{width:100%;height:auto;max-height:58vh;overflow:visible}
+footer{justify-content:space-between}
+#progress{display:flex;gap:.4rem;width:100%;margin-bottom:.7rem}
+.track{height:4px;background:#434446}
+.fill{height:100%;width:0}
+#place{overflow-wrap:anywhere;max-width:46%}
+#count{color:var(--accent);margin-right:.5em}
+dialog{background:#202123;border:1px solid #626366;color:inherit;border-radius:18px;width:min(92vw,32rem);padding:1.6em;overflow-wrap:anywhere}
+dialog::backdrop{background:#000b}
+#links{display:grid;gap:.75rem;margin-top:1.2em}
+#links button{border-radius:8px;justify-content:flex-start;text-align:left}
+@keyframes enter{from{transform:translateY(12px);opacity:.2}}
+@keyframes turn{from{transform:rotate(-14deg) scale(.92)}}
+@media(prefers-reduced-motion:no-preference){
+ .enter{animation:enter .38s ease-out}#art.enter{animation:turn .7s ease-out}
+ .fill{transition:width .38s} button,a{transition:background .2s,border-color .2s}
+}
+@media(max-width:740px){
+ #frame{padding:18px 5vw}
+ header{gap:.65rem;padding-bottom:12px}
+ header button{font-size:.875rem;padding:.5rem .75rem}
+ #period{width:100%;order:3}
+ main{grid-template-columns:1fr;gap:1.3rem;padding:1.5rem 0;align-content:center}
+ #art{grid-row:1;height:clamp(110px,25svh,260px)}
+ main.feature #art{display:none}
+ h1{font-size:clamp(38px,12vw,70px)}
+ #label{margin-bottom:1rem}
+ p{margin-top:1rem}
+ #place{max-width:100%;width:100%}
+ footer nav{width:100%}
+ #count{margin-right:auto}
+}
+</style>
+</head>
+<body>
+<div id="frame">
+<header>
+<div class="brand">AI WRAPPED</div>
+<span id="period"></span>
+<nav aria-label="Story tools"><button id="notes">Sources</button><button id="menu">Chapters</button></nav>
+</header>
+<main>
+<article>
+<div id="label"></div>
+<h1 tabindex="-1"></h1>
+<p id="copy"></p>
+<p id="by"></p>
+<div id="action"></div>
+</article>
+<svg id="art" viewBox="0 0 500 500" aria-hidden="true"></svg>
+</main>
+<footer>
+<div id="progress" aria-hidden="true"></div>
+<div id="place"></div>
+<nav aria-label="Slide navigation">
+<span id="count" aria-live="polite"></span>
+<button id="back" aria-label="Previous slide">←</button>
+<button id="next" class="primary"></button>
+</nav>
+</footer>
+</div>
+<dialog aria-labelledby="modalTitle">
+<div class="row"><h2 id="modalTitle"></h2><button id="close" aria-label="Close">✕</button></div>
+<p id="method"></p><div id="links"></div>
+</dialog>
+<script type="application/json" id="story">__PUBLIC_STORY__</script>
+<script>
+"use strict";
+const story=JSON.parse(document.getElementById("story").textContent);
+const $=q=>document.querySelector(q);
+const pages=story.chapters.flatMap((c,ch)=>c.scenes.map(s=>({...s,ch})));
+const quizzes=pages.filter(s=>s.quiz);
+let index=0;
+function add(parent,tag,text){
+  const el=document.createElement(tag);
+  if(text!==undefined)el.textContent=text;
+  parent.append(el);
+  return el;
+}
+function button(parent,text,fn){
+  const b=add(parent,"button",text);
+  b.onclick=fn;
+  return b;
+}
+const num=n=>String(n).padStart(2,"0");
+const action=$("#action"), modal=$("dialog");
+$("#period").textContent=story.period;
+document.title=["AI WRAPPED",story.displayName,story.period].filter(Boolean).join(" · ");
+const fills=story.chapters.map(c=>{
+  const bar=add($("#progress"),"div");
+  bar.className="track";
+  bar.style.flex=c.scenes.length;
+  const inner=add(bar,"div");
+  inner.className="fill";
+  inner.style.background=c.color;
+  return inner;
+});
+// A stack of elliptical grooves. Replace this motif with a shape from the work.
+function draw(mark,i,color){
+  mark.replaceChildren();
+  function ellipse(x,y,w,h,angle,stroke,fill){
+    const e=document.createElementNS("http://www.w3.org/2000/svg","ellipse");
+    for(const [k,v] of Object.entries({cx:x,cy:y,rx:w,ry:h,transform:"rotate("+angle+" "+x+" "+y+")",stroke,fill,"stroke-width":1.8}))e.setAttribute(k,v);
+    mark.append(e);
+  }
+  for(let n=0;n<62;n++){
+    const t=n/61, a=t*Math.PI;
+    ellipse(250+64*Math.sin(2*a+i*.68),250+75*Math.cos(a),154+17*Math.sin(a+i),48+49*Math.sin(a),145*t-50+i*29,n%9===1?"#f6f5ee":color,"none");
+  }
+  ellipse(250,250,20,20,0,"#131415",color);
+  ellipse(250,250,5,5,0,"#131415","#131415");
+}
+function quiz(q){
+  const buttons=q.choices.map((choice,j)=>button(action,choice,()=>{
+    buttons.forEach((b,k)=>b.setAttribute("aria-pressed",j===k));
+    answer.textContent=(j===q.correct?"Right. ":"Answer — "+q.choices[q.correct]+". ")+q.reveal;
+  }));
+  const answer=add(action,"p");
+  answer.setAttribute("role","status");
+}
+function calendar(days){
+  const picker=add(action,"select");
+  picker.setAttribute("aria-label","Explore recorded dates");
+  for(const d of Object.keys(days).sort())add(picker,"option",d).value=d;
+  const result=add(action,"p");
+  result.className="result";
+  result.setAttribute("aria-live","polite");
+  picker.onchange=()=>{
+    const {files,highlight}=days[picker.value];
+    result.textContent=[files===null?"File count unknown":files+(files===1?" file":" files"),highlight].filter(Boolean).join(" · ");
+  };
+  picker.onchange();
+}
+function go(i,focus=true){
+  if(i<0||i>=pages.length)return;
+  index=i;
+  const s=pages[i], c=story.chapters[s.ch], last=i===pages.length-1;
+  document.documentElement.style.setProperty("--accent",c.color);
+  const number=s.quiz?"Quiz "+(quizzes.indexOf(s)+1)+" / "+quizzes.length:"";
+  $("#label").textContent=[s.label||c.title,number].filter(Boolean).join(" · ");
+  $("h1").textContent=s.headline;
+  $("#copy").textContent=s.body;
+  $("#by").textContent=story.displayName||"";
+  $("#by").hidden=!story.displayName||i!==0;
+  action.replaceChildren();
+  if(s.quiz)quiz(s.quiz);
+  if(s.days)calendar(s.days);
+  if(s.link){
+    const a=add(action,"a",s.link.text+" ↗");
+    a.href=s.link.url;a.target="_blank";a.rel="noopener noreferrer";
+  }
+  if(last)button(action,"Save recap ↓",saveCard);
+  $("main").classList.toggle("feature",!!(s.quiz||s.days));
+  $("#place").textContent=num(s.ch+1)+" / "+c.title;
+  $("#count").textContent=num(i+1)+" / "+num(pages.length);
+  $("#back").hidden=i===0;
+  $("#next").textContent=last?"Replay ↻":i===0?"Start →":"Next →";
+  let before=0;
+  fills.forEach((fill,k)=>{
+    const n=story.chapters[k].scenes.length;
+    fill.style.width=Math.max(0,Math.min(1,(i+1-before)/n))*100+"%";
+    before+=n;
+  });
+  draw($("#art"),i,c.color);
+  for(const el of [$("article"),$("#art")]){
+    el.classList.remove("enter");void el.getBoundingClientRect();el.classList.add("enter");
+  }
+  if(focus){$("h1").focus({preventScroll:true});window.scrollTo(0,0)}
+}
+$("#next").onclick=()=>go((index+1)%pages.length);
+$("#back").onclick=()=>go(index-1);
+function openDialog(isMenu){
+  $("#modalTitle").textContent=isMenu?"Chapters":"How we counted";
+  $("#method").hidden=isMenu;
+  $("#method").textContent=isMenu?"":story.coverage;
+  $("#links").replaceChildren();
+  if(isMenu)story.chapters.forEach((c,k)=>{
+    const b=button($("#links"),num(k+1)+"  "+c.title,()=>{
+      modal.close();go(pages.findIndex(s=>s.ch===k));
+    });
+    if(k===pages[index].ch)b.setAttribute("aria-current","true");
+  });
+  modal.showModal();
+}
+$("#menu").onclick=()=>openDialog(true);
+$("#notes").onclick=()=>openDialog(false);
+$("#close").onclick=()=>modal.close();
+document.addEventListener("keydown",e=>{
+  if(modal.open||e.altKey||e.ctrlKey||e.metaKey||e.target.matches("select,input,textarea"))return;
+  if(e.key==="ArrowRight")go(index+1);
+  if(e.key==="ArrowLeft")go(index-1);
+});
+function saveCard(){
+  const canvas=document.createElement("canvas");
+  canvas.width=1080;canvas.height=1350;
+  const ctx=canvas.getContext("2d"), color=story.chapters[pages[index].ch].color;
+  ctx.fillStyle="#131415";ctx.fillRect(0,0,1080,1350);
+  ctx.strokeStyle=color;ctx.lineWidth=3;
+  for(let j=0;j<52;j++){
+    ctx.beginPath();ctx.ellipse(540+75*Math.sin(j/9),395,270,95,j*.057,0,Math.PI*2);ctx.stroke();
+  }
+  function block(str,y,h,max,ink){
+    if(!str)return;
+    for(let size=max;size>=8;size-=2){
+      ctx.font="bold "+size+"px Arial,sans-serif";
+      const lines=[];
+      let line="";
+      for(const word of str.split(/\s+/)){
+        const tmp=line?line+" "+word:word;
+        if(line&&ctx.measureText(tmp).width>928){lines.push(line);line=word}
+        else line=tmp;
+      }
+      lines.push(line);
+      if(lines.length*size*1.12>h||lines.some(l=>ctx.measureText(l).width>928))continue;
+      ctx.fillStyle=ink;ctx.textBaseline="top";
+      lines.forEach((l,j)=>ctx.fillText(l,76,y+j*size*1.12));
+      return;
+    }
+    throw Error("Shorten the recap copy");
+  }
+  block("AI WRAPPED   /   "+story.period,60,64,40,color);
+  block(story.takeaway,742,420,94,"#f6f5ee");
+  block(story.displayName,1200,100,54,color);
+  const a=document.createElement("a");
+  a.download="ai-wrapped.png";a.href=canvas.toDataURL("image/png");a.click();
+}
+go(0,false);
+</script>
+</body>
+</html>

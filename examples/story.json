@@ -1,0 +1,75 @@
+{
+  "edition": "public",
+  "displayName": "Mica Field Club",
+  "period": "Feb – Oct 2024",
+  "coverage": "Fictional example. Selected recording notes and sleeve proofs, February through October 2024. File counts cover the supplied proof log only. Dates use Europe/London. The award is an editorial choice.",
+  "takeaway": "You could spot the rain before you pressed play.",
+  "chapters": [
+    {
+      "title": "Field notes",
+      "color": "#d2fa62",
+      "scenes": [
+        {
+          "id": "rain",
+          "label": "The field recording issue",
+          "headline": "How do you draw rain?",
+          "body": "You asked an assistant to label your field recordings. By autumn, the labels had lost every word."
+        },
+        {
+          "id": "names",
+          "label": "February · First draft",
+          "headline": "Three tracks. One address.",
+          "body": "The assistant sorted the tracks by location. That left you with three identical labels for the same bus shelter. One recording was rain, one was pigeons, and one was a passing lorry."
+        }
+      ]
+    },
+    {
+      "title": "The sleeve",
+      "color": "#ffac94",
+      "scenes": [
+        {
+          "id": "pencil",
+          "label": "May · The edit",
+          "headline": "Out went the street names.",
+          "body": "You asked a drawing tool for a mark for each sound. You kept the wing and the tyre track. For rain, you drew a row of dots yourself."
+        },
+        {
+          "id": "proofs",
+          "label": "May · Proof log",
+          "headline": "The dots got closer.",
+          "body": "On paper, scattered dots looked like stars. You tightened the spacing until the line sounded like a shower.",
+          "days": {
+            "2024-05-04": {"files": 0, "highlight": "Chose dots for the rain in a sketchbook."},
+            "2024-05-06": {"files": 2, "highlight": "Compared two spacings on the sleeve."},
+            "2024-05-09": {"files": null, "highlight": "Settled on the tighter row."}
+          }
+        },
+        {
+          "id": "listening",
+          "label": "October · Listening test",
+          "headline": "The sleeves went face up.",
+          "body": "At a listening session, you laid out the three proofs. A listener pointed to the dotted sleeve and asked to hear the rain."
+        }
+      ]
+    },
+    {
+      "title": "Side B",
+      "color": "#b7aaff",
+      "scenes": [
+        {
+          "id": "quiz",
+          "label": "Sound check",
+          "headline": "What did the first dots look like?",
+          "body": "One wrong reading gave the sleeve its final rhythm.",
+          "quiz": {"choices": ["Birdseed", "Stars", "Gravel"], "correct": 1, "reveal": "The first proof looked like a night sky. Closing the gaps made it rain."}
+        },
+        {
+          "id": "award",
+          "label": "Your award",
+          "headline": "The Quietest Typesetter",
+          "body": "You spent the spring editing the space between dots. By October, you could spot the rain before you pressed play."
+        }
+      ]
+    }
+  ]
+}

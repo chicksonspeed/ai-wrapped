@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Wrapped"
+  short_description: "Turn AI chats and projects into a personal year in review"
+  default_prompt: "Use $ai-wrapped to make a private preview of my AI year in review. Follow one idea across revisions, show what I changed, and tell me what you could verify."
