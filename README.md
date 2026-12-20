@@ -4,6 +4,8 @@ A Codex skill for turning AI chats, project files, and creator notes into a pers
 
 With a few memories, the skill writes a short sequence of cards. Richer sources can support an interactive HTML story with chapters, a date picker, a quiz, and a downloadable recap image. The story works offline.
 
+[See my AI Wrapped](https://wrapped.getlitter.cloud)
+
 ## Use in Codex
 
 Clone this repository into your project's skills directory from the project root.
